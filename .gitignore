@@ -1,0 +1,6 @@
+node_modules/
+dist/
+build/ai/
+.DS_Store
+*.log
+.env
