@@ -41,8 +41,18 @@ echo "3. Runs on Apple silicon and Intel"
 lipo -archs "$BIN"
 lipo -archs "$BIN" | grep -q x86_64 && lipo -archs "$BIN" | grep -q arm64
 echo "4. Oldest macOS it opens on: $(plutil -extract LSMinimumSystemVersion raw "$APP/Contents/Info.plist")"
+echo "5. Every file the window needs is inside the app"
+node -e '
+const list = require("@electron/asar").listPackage(process.argv[1]).join("\n");
+const need = ["src/renderer/app.js", "src/renderer/vendor/three/three.module.js",
+  "src/renderer/vendor/three/addons/postprocessing/UnrealBloomPass.js", "src/renderer/vendor/three/addons/controls/OrbitControls.js"];
+const missing = need.filter((f) => !list.includes(f));
+if (missing.length) { console.error("Missing from the app: " + missing.join(", ")); process.exit(1); }
+console.log("ok");
+' "$APP/Contents/Resources/app.asar"
 
-echo "5. Pretending it was downloaded from the internet, like a browser marks it:"
+
+echo "6. Pretending it was downloaded from the internet, like a browser marks it:"
 TMP="$(mktemp -d)"
 hdiutil attach -nobrowse -quiet -mountpoint "$TMP/mnt" "$DMG"
 cp -R "$TMP/mnt/NetStrings.app" "$TMP/"

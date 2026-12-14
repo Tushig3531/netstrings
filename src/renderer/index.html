@@ -2,13 +2,13 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-EEVbOOhEB6lJ7MtXWUA1BjpFhdqhPbt4DuJi8HGfY9E='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-5dhwk8L6ezq3UpFxxjeo1OUAh7uunRKuDdMPv1+rnI4='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self'">
   <title>NetStrings</title>
   <link rel="stylesheet" href="style.css">
   <script type="importmap">
     { "imports": {
-      "three": "../../node_modules/three/build/three.module.js",
-      "three/addons/": "../../node_modules/three/examples/jsm/"
+      "three": "./vendor/three/three.module.js",
+      "three/addons/": "./vendor/three/addons/"
     } }
   </script>
 </head>
@@ -74,6 +74,7 @@
 
   <div id="veil" class="veil"><p>Listening to your network</p></div>
 
+  <script src="boot.js"></script>
   <script type="module" src="app.js"></script>
 </body>
 </html>
